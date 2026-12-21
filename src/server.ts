@@ -10,3 +10,13 @@ console.log("executed fff");
 // console.log(currentTime);
 // const person: string = "martin";
 // const count: number = 100;
+function reverseSentence(str) {
+  return str
+    .split(" ")
+    .map((word) => {
+      return word.split("").reverse().join("");
+    })
+    .join(" ");
+}
+
+console.log(reverseSentence("we like coding!"));
