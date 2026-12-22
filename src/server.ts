@@ -1,12 +1,7 @@
-// ARchitectual pettrn : MVC, Dependency Injection , MVP
+import dotenv, { config } from "dotenv";
 
-// Design pattern: Middleware,Decotor
+dotenv.config();
 
-console.log("executed fff");
+console.log("PORT:", process.env.PORT);
 
-// import moment from "moment";
-
-// const currentTime = moment().format("yyyy mm dd");
-// console.log(currentTime);
-// const person: string = "martin";
-// const count: number = 100;
+console.log("PORT:", process.env.MONGO_URL);
