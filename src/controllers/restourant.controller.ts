@@ -39,4 +39,13 @@ restaurantController.processLogin = (req: Request, res: Response) => {
   }
 };
 
+restaurantController.processSignup = (req: Request, res: Response) => {
+  try {
+    console.log("processSignup ");
+    res.send("Done");
+  } catch (err) {
+    console.log("error processSignup", err);
+  }
+};
+
 export default restaurantController;
