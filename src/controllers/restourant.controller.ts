@@ -6,6 +6,7 @@ const restaurantController: T = {};
 
 restaurantController.goHome = (req: Request, res: Response) => {
   try {
+    console.log("Go home");
     res.send(" homepage");
   } catch (err) {
     console.log("error go hone", err);
