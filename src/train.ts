@@ -12,6 +12,20 @@ Rest Api
 GraphQL Api
 ...*/
 
+function findOnlyNumber(arr: any[]): number {
+  let number = 0;
+
+  for (let i = 0; i < arr.length; i++) {
+    if (typeof arr[i] === "number") {
+      number += arr[i];
+    }
+  }
+
+  return number;
+}
+
+console.log(findOnlyNumber([50, "40", { son: 10 }, true, 5]));
+
 // // TASK N:
 
 // // Shunday function yozing, u string qabul qilsin va string palindrom yani togri oqilganda ham, orqasidan oqilganda ham bir hil oqiladigan soz ekanligini aniqlab boolean qiymat qaytarsin.
