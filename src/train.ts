@@ -11,8 +11,18 @@
 Rest Api
 GraphQL Api
 ...*/
+// TASK P:
 
+// Parametr sifatida yagona object qabul qiladigan function yozing.
+// Qabul qilingan objectni nested array sifatida convert qilib qaytarsin
 
+// MASALAN: objectToArray( {a: 10, b: 20}) return [['a', 10], ['b', 20]]
+
+function objectToArray(obj: object): [string, any][] {
+  return Object.entries(obj);
+}
+
+console.log(objectToArray({ a: 10, b: 20 }));
 
 // TASK O:
 
@@ -24,19 +34,19 @@ GraphQL Api
 // Yuqoridagi misolda array tarkibida faqatgina ikkita yagona son mavjud bular 10 hamda 35
 // Qolganlari nested bo'lib yoki type'lari number emas.
 
-function findOnlyNumber(arr: any[]): number {
-  let number = 0;
+// function findOnlyNumber(arr: any[]): number {
+//   let number = 0;
 
-  for (let i = 0; i < arr.length; i++) {
-    if (typeof arr[i] === "number") {
-      number += arr[i];
-    }
-  }
+//   for (let i = 0; i < arr.length; i++) {
+//     if (typeof arr[i] === "number") {
+//       number += arr[i];
+//     }
+//   }
 
-  return number;
-}
+//   return number;
+// }
 
-console.log(findOnlyNumber([50, "40", { son: 10 }, true, 5]));
+// console.log(findOnlyNumber([50, "40", { son: 10 }, true, 5]));
 
 // // TASK N:
 
