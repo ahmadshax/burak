@@ -12,7 +12,7 @@ restaurantController.goHome = (req: Request, res: Response) => {
     res.send(" homepage");
     /*send | json | redirect | end | render*/
   } catch (err) {
-    console.log("error go hone", err);
+    console.log("error go home", err);
   }
 };
 

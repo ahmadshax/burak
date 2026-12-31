@@ -23,7 +23,6 @@ class MemberService {
       const result = await this.memberModel.create(input);
       result.memberPassword = "";
       return result;
-      console.log("EXIST");
     } catch (err) {
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }
@@ -37,8 +36,10 @@ class MemberService {
       .exec();
     if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
 
-    const isMatch = await bcrypt.compare;
-    (input.memberPassword, member.memberPassword);
+    const isMatch = await bcrypt.compare(
+      input.memberPassword,
+      member.memberPassword!,
+    );
 
     if (!isMatch)
       throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
