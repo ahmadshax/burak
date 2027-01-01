@@ -1,32 +1,42 @@
 import { Request, Response } from "express";
 import { T } from "../libs/types/common";
+import MemberService from "../models/Member.service";
+import { LoginInput, Member, MemberInput } from "../libs/types/member";
+import Errors from "../libs/Errors";
 
-// REACT
-
+const memberService = new MemberService();
 const memberController: T = {};
 
-// memberController.goHome = (req: Request, res: Response) => {
-//   try {
-//     res.send(" homepage");
-//   } catch (err) {
-//     console.log("error go hone", err);
-//   }
-// };
+memberController.signup = async (req: Request, res: Response) => {
+  try {
+    console.log("signup ");
+    const input: MemberInput = req.body,
+      result: Member = await memberService.signup(input);
 
-// memberController.getLogin = (req: Request, res: Response) => {
-//   try {
-//     res.send(" Login page");
-//   } catch (err) {
-//     console.log("error go loginpage", err);
-//   }
-// };
+    // TO DO TOKENS AUTHENTICATION
 
-// memberController.getSignup = (req: Request, res: Response) => {
-//   try {
-//     res.send("Signup Page");
-//   } catch (err) {
-//     console.log("error go hone", err);
-//   }
-// };
+    res.json({ member: result });
+  } catch (err) {
+    console.log("error signup", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
+
+memberController.login = async (req: Request, res: Response) => {
+  try {
+    console.log("login ");
+    const input: LoginInput = req.body,
+      result = await memberService.login(input);
+
+    // TO DO TOKENS AUTHENTICATION
+
+    res.json({ member: result });
+  } catch (err) {
+    console.log("error login", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
 
 export default memberController;
