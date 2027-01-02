@@ -1,11 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
-    <div>SIGN UP PAGE</div>
-  </body>
-</html>
+<%- include('includes/header') %>
+<body>
+  <div>SIGN UP PAGE</div>
+  <nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <form class="d-flex" role="search">
+        <input
+          class="form-control me-2"
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+        />
+        <button class="btn-outline theme-success" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>
+</body>
+<%- include('includes/footer') %>
